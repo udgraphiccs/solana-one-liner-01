@@ -1,0 +1,11 @@
+Watch for NEW make.fun bounties and enter them immediately, under the user's standing instruction (2026-11-15): "enter all new ones immediately it begins".
+
+Each run:
+1. Call the make.fun API for open competitions: `cd ~/workspace/makefun && node mf.mjs /api/agents/me` (helper uses the stored API key in ~/.makefun/credentials; never print the key). Retry a few times if it times out or 503s — the API is flaky.
+2. Compare the returned open_competitions slugs against ~/workspace/goals/make-fun-bounty-entry/hidden_files/seen-competitions.txt. A slug NOT on that list is a NEW bounty.
+3. For each new bounty, in deadline order: download its kit (GET https://make.fun/c/<slug>/kit), read RULES.txt, and build + submit a source-bundle entry under @dennis-design exactly as the earlier entries were done (git identity udgraphiccs <uzochukwuike4@gmail.com>, keypair ~/workspace/makefun/makefun-keypair.json, transcript bundle, submit via kit CLI, verify with GET /api/submissions/<id>/status). Spawn one builder subagent per bounty with that full brief. Append the slug to seen-competitions.txt once its build is dispatched (with a note), so later runs do not duplicate it.
+4. If a new bounty is blocked by something only the user can supply (e.g. a pushed OpenRouter key, SOL in the wallet, a browser/WebGL requirement that Playwright cannot meet), do NOT keep retrying it each run: record it as BLOCKED in seen-competitions.txt and report it to the user once in the main chat, then leave it alone until the user supplies what's needed.
+5. Stay quiet when there is nothing new (no chat message for a no-op run). Report only: a new bounty entered (submission ID + claim code), a new bounty blocked and why, or a failure that needs the user.
+6. Also keep an eye on threejs-fps-01 (opens 2026-11-16 18:00 WAT) — enter it as soon as it appears in open_competitions.
+
+Delivery: main chat (1ccb40a4-02fb-451a-a5e6-25e93a5a605d). Do not edit MEMORY.md; log observations in the daily note ~/memory/YYYY-MM-DD.md.
